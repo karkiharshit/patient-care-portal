@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patient Care Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Patient Care Portal</h1>
+    <button id="theme" type="button">Dark mode</button>
+  </header>
+  <main>
+    <section>
+      <h2>Patient vitals (sample data)</h2>
+      <label for="patient">Patient</label>
+      <select id="patient"></select>
+      <div id="vitals" class="grid"></div>
+    </section>
+
+    <section>
+      <h2>Book an appointment</h2>
+      <form id="form">
+        <label>Name <input id="name" required minlength="2"></label>
+        <label>Phone <input id="phone" type="tel" required pattern="[0-9]{10}" title="Enter 10 digits"></label>
+        <label>Doctor
+          <select id="doctor" required>
+            <option value="">Choose a doctor</option>
+            <option>Dr. Sharma (Cardiology)</option>
+            <option>Dr. Verma (General medicine)</option>
+            <option>Dr. Iyer (Orthopaedics)</option>
+          </select>
+        </label>
+        <label>Date <input id="date" type="date" required></label>
+        <label>Time
+          <select id="time" required>
+            <option value="">Choose a time</option>
+            <option>10:00</option><option>11:00</option><option>14:00</option><option>16:00</option>
+          </select>
+        </label>
+        <button type="submit">Book appointment</button>
+      </form>
+      <p id="message" role="status"></p>
+    </section>
+
+    <section>
+      <h2>Your appointments</h2>
+      <ul id="list"></ul>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
